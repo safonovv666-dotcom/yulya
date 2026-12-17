@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для мамы Юли ♥</title>
+<style>
+  :root{
+    --bg1:#1a0a10; --bg2:#3a1220;
+    --accent:#ff7b9c; --accent2:#e0a3ff;
+    --text:#fff0f5;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    min-height:100vh;font-family:Georgia,serif;
+    background:radial-gradient(ellipse at top,var(--bg2),var(--bg1));
+    color:var(--text);display:flex;align-items:center;justify-content:center;
+    padding:1.5rem;overflow-x:hidden;
+  }
+  body::before{
+    content:'';position:fixed;inset:0;pointer-events:none;opacity:.4;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%,#fff,transparent),
+      radial-gradient(2px 2px at 60% 70%,#ff7b9c,transparent),
+      radial-gradient(1px 1px at 80% 20%,#e0a3ff,transparent),
+      radial-gradient(1px 1px at 40% 80%,#fff,transparent),
+      radial-gradient(2px 2px at 90% 50%,#ff7b9c,transparent);
+    background-size:200% 200%;animation:sparkle 20s linear infinite;
+  }
+  @keyframes sparkle{0%{background-position:0 0}100%{background-position:200% 200%}}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+
+  .card{
+    position:relative;background:rgba(255,255,255,.05);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,123,156,.3);
+    border-radius:24px;padding:2.5rem;width:100%;max-width:560px;
+    text-align:center;box-shadow:0 20px 60px rgba(255,123,156,.18);
+    animation:fadeIn .8s ease;
+  }
+  .card.wide{max-width:860px}
+
+  h1{
+    font-size:2rem;margin-bottom:.8rem;
+    background:linear-gradient(45deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .subtitle{opacity:.7;font-style:italic;margin-bottom:1.8rem}
+  input[type=password]{
+    width:100%;padding:1rem 1.2rem;font-size:1.05rem;
+    background:rgba(0,0,0,.3);border:1px solid rgba(255,123,156,.4);
+    border-radius:14px;color:var(--text);text-align:center;
+    letter-spacing:.2em;outline:none;transition:.3s;
+  }
+  input[type=password]:focus{border-color:var(--accent);box-shadow:0 0 20px rgba(255,123,156,.4)}
+  button{
+    margin-top:1.2rem;padding:1rem;width:100%;
+    font-family:inherit;font-size:1.05rem;font-weight:bold;cursor:pointer;
+    background:linear-gradient(45deg,var(--accent),var(--accent2));
+    border:none;border-radius:14px;color:#fff;transition:.2s;
+  }
+  button:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,123,156,.5)}
+  .error{color:#ff8a8a;margin-top:.9rem;min-height:1.2em;font-size:.95rem}
+
+  #congrats{display:none}
+  #congrats.show{display:block;animation:fadeIn 1s ease}
+  #congrats h1{font-size:2.2rem}
+  .text{text-align:left;line-height:1.9;font-size:1.05rem;margin-top:1rem}
+  .text p{margin-bottom:1rem}
+  .signature{margin-top:1.2rem;text-align:right;font-style:italic;color:var(--accent)}
+  .heart{display:inline-block;color:var(--accent);animation:beat 1.2s ease-in-out infinite}
+
+  .slider{
+    position:relative;margin-top:2rem;
+    border-radius:20px;overflow:hidden;
+    border:1px solid rgba(255,123,156,.35);
+    background:#1e0a12;box-shadow:0 18px 45px rgba(0,0,0,.5);
+  }
+  .track{
+    display:flex;transition:transform .55s cubic-bezier(.22,.8,.28,1);
+    will-change:transform;
+  }
+  .slide{
+    min-width:100%;position:relative;
+    aspect-ratio:4/5;max-height:72vh;
+    background:#1e0a12;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .slide img{
+    width:100%;height:100%;object-fit:contain;
+    display:block;background:#12060a;
+  }
+  .slide .fallback{
+    display:none;width:100%;height:100%;
+    align-items:center;justify-content:center;
+    flex-direction:column;gap:.6rem;
+    background:linear-gradient(135deg,#3a1220,#1a0a10);
+    color:rgba(255,240,245,.7);font-style:italic;
+    padding:1.5rem;text-align:center;
+  }
+  .slide .fallback .em{font-size:3rem}
+  .slide.no-img img{display:none}
+  .slide.no-img .fallback{display:flex}
+
+  .slide .caption{
+    position:absolute;left:0;right:0;bottom:0;
+    padding:3rem 1.2rem 1.1rem;
+    text-align:left;font-style:italic;font-size:1rem;line-height:1.55;
+    background:linear-gradient(transparent,rgba(26,10,16,.96));
+    pointer-events:none;
+  }
+  .slide .caption b{color:var(--accent);font-style:normal}
+
+  .nav{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:44px;height:44px;border-radius:50%;
+    background:rgba(26,10,16,.65);border:1px solid rgba(255,123,156,.5);
+    color:var(--text);font-size:1.4rem;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:.2s;z-index:2;
+  }
+  .nav:hover{background:var(--accent);border-color:var(--accent)}
+  .nav.prev{left:.75rem}
+  .nav.next{right:.75rem}
+
+  .dots{display:flex;justify-content:center;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
+  .dot{
+    width:9px;height:9px;border-radius:50%;
+    background:rgba(255,123,156,.3);cursor:pointer;transition:.25s;
+    border:none;padding:0;margin:0;
+  }
+  .dot.active{background:var(--accent);transform:scale(1.35);box-shadow:0 0 12px var(--accent)}
+  .counter{margin-top:.6rem;font-size:.85rem;opacity:.6;letter-spacing:.1em}
+
+  .audio-btn{
+    position:fixed;right:1rem;bottom:1rem;z-index:10;
+    width:48px;height:48px;border-radius:50%;
+    background:rgba(26,10,16,.7);border:1px solid rgba(255,123,156,.5);
+    color:var(--accent);font-size:1.2rem;cursor:pointer;
+    display:none;align-items:center;justify-content:center;
+    transition:.2s;backdrop-filter:blur(10px);
+  }
+  .audio-btn.show{display:flex}
+  .audio-btn:hover{background:var(--accent);color:#fff}
+
+  .hearts-float{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .hearts-float span{
+    position:absolute;font-size:1.4rem;color:var(--accent);opacity:0;
+    animation:floatUp 8s linear infinite;
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(100vh) scale(.6);opacity:0}
+    10%{opacity:.85}
+    100%{transform:translateY(-10vh) scale(1.2);opacity:0}
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="gate">
+  <h1>♥ Для мамы Юли ♥</h1>
+  <p class="subtitle">Введи пароль, чтобы попасть внутрь</p>
+  <input type="password" id="pwd" placeholder="пароль" autocomplete="off">
+  <button id="go">Войти</button>
+  <div class="error" id="err"></div>
+</div>
+
+<div class="card wide" id="congrats">
+  <h1>Юля, мама, спасибо <span class="heart">♥</span></h1>
+  <div class="text">
+    <p>Есть люди, которые просто рядом. А есть те, кто становится домом. Ты — второй случай.</p>
+    <p>Ты вырастила не просто дочь. Ты вырастила характер, тепло и умение любить. И всё лучшее, что есть в Ксюше, — это во многом ты.</p>
+    <p>Спасибо за каждый день, за каждую бессонную ночь, за каждую улыбку сквозь усталость.</p>
+    <p>Ты — пример. Ты — сердце. Ты — мама.</p>
+  </div>
+  <div class="signature">— с любовью и благодарностью ♥</div>
+
+  <div class="slider" id="slider">
+    <div class="track" id="track"></div>
+    <button class="nav prev" id="prev">‹</button>
+    <button class="nav next" id="next">›</button>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="counter" id="counter"></div>
+</div>
+
+<div class="hearts-float" id="hearts"></div>
+<button class="audio-btn" id="audioBtn" title="Звук">♪</button>
+
+<script>
+(function(){
+  const PASSWORD = 'love';
+  const AUTOPLAY_MS = 4500;
+
+  // Фото 1.jpg ... 9.jpg в папке photos/
+  const PHOTOS = [
+    { src: 'photos/1.jpg', caption: 'Маленькая Ксюша на руках у мамы. <b>Тот самый взгляд, в котором уже тогда — весь мир.</b>' },
+    { src: 'photos/2.jpg', caption: 'Мама и малышка у зелёной двери. <b>Тепло, которое остаётся с тобой навсегда.</b>' },
+    { src: 'photos/3.jpg', caption: 'Смешные, родные, настоящие. <b>Эти улыбки стоят целого дня.</b>' },
+    { src: 'photos/4.jpg', caption: 'Море, солнце и вы вдвоём. <b>Счастье, которое не нуждается в словах.</b>' },
+    { src: 'photos/5.jpg', caption: 'Мама за рулём — <b>и опять с самой тёплой улыбкой.</b>' },
+    { src: 'photos/6.jpg', caption: 'Ксюша с кулоном на море. <b>Ребёнок, выросший в любви.</b>' },
+    { src: 'photos/7.jpg', caption: 'Мама в молодости, такая яркая. <b>Красота, которая передалась по наследству.</b>' },
+    { src: 'photos/8.jpg', caption: 'Объятия, пижама и кот. <b>Самый уютный кадр на свете.</b>' },
+    { src: 'photos/9.jpg', caption: 'Близость без слов. <b>Ты — тыл, ты — дом, ты — сердце.</b>' }
+  ];
+
+  const gate = document.getElementById('gate');
+  const congrats = document.getElementById('congrats');
+  const input = document.getElementById('pwd');
+  const err = document.getElementById('err');
+  const track = document.getElementById('track');
+  const dotsBox = document.getElementById('dots');
+  const counter = document.getElementById('counter');
+  const audioBtn = document.getElementById('audioBtn');
+  const slider = document.getElementById('slider');
+
+  let index = 0;
+  let autoplayTimer = null;
+  let visibleSlides = [];
+  let music = null;
+  let built = false;
+
+  function buildSlides(){
+    if (built) return;
+    built = true;
+
+    PHOTOS.forEach((p, i) => {
+      const slide = document.createElement('div');
+      slide.className = 'slide';
+      slide.dataset.index = i;
+
+      const img = document.createElement('img');
+      img.src = p.src;
+      img.alt = p.caption.replace(/<[^>]+>/g,'');
+      img.loading = i === 0 ? 'eager' : 'lazy';
+      img.onerror = () => slide.classList.add('no-img');
+
+      const fallback = document.createElement('div');
+      fallback.className = 'fallback';
+      fallback.innerHTML = `<div class="em">♥</div><div>Фото ${i + 1}</div>`;
+
+      const cap = document.createElement('div');
+      cap.className = 'caption';
+      cap.innerHTML = p.caption;
+
+      slide.appendChild(img);
+      slide.appendChild(fallback);
+      slide.appendChild(cap);
+      track.appendChild(slide);
+    });
+
+    refreshVisible();
+  }
+
+  function refreshVisible(){
+    visibleSlides = [...track.children];
+    dotsBox.innerHTML = '';
+    visibleSlides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'dot' + (i === index ? ' active' : '');
+      dot.addEventListener('click', () => go(i, true));
+      dotsBox.appendChild(dot);
+    });
+    if (index >= visibleSlides.length) index = 0;
+    render();
+  }
+
+  function render(){
+    const total = visibleSlides.length;
+    if (!total) { counter.textContent = '0 / 0'; return; }
+    track.style.transform = `translateX(-${index * 100}%)`;
+    counter.textContent = `${index + 1} / ${total}`;
+    [...dotsBox.children].forEach((d, i) => d.classList.toggle('active', i === index));
+  }
+
+  function go(i, userAction){
+    if (!visibleSlides.length) return;
+    index = (i + visibleSlides.length) % visibleSlides.length;
+    render();
+    if (userAction) restartAutoplay();
+  }
+
+  function startAutoplay(){
+    stopAutoplay();
+    if (visibleSlides.length < 2) return;
+    autoplayTimer = setInterval(() => {
+      index = (index + 1) % visibleSlides.length;
+      render();
+    }, AUTOPLAY_MS);
+  }
+
+  function stopAutoplay(){
+    if (autoplayTimer) { clearInterval(autoplayTimer); autoplayTimer = null; }
+  }
+
+  function restartAutoplay(){ startAutoplay(); }
+
+  document.getElementById('prev').addEventListener('click', () => go(index - 1, true));
+  document.getElementById('next').addEventListener('click', () => go(index + 1, true));
+
+  slider.addEventListener('mouseenter', stopAutoplay);
+  slider.addEventListener('mouseleave', startAutoplay);
+
+  let startX = null;
+  slider.addEventListener('touchstart', e => {
+    stopAutoplay();
+    startX = e.touches[0].clientX;
+  }, {passive:true});
+  slider.addEventListener('touchend', e => {
+    if (startX !== null) {
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) go(dx < 0 ? index + 1 : index - 1, true);
+    }
+    startX = null;
+    setTimeout(startAutoplay, 1500);
+  }, {passive:true});
+
+  document.addEventListener('keydown', e => {
+    if (!congrats.classList.contains('show')) return;
+    if (e.key === 'ArrowLeft') go(index - 1, true);
+    if (e.key === 'ArrowRight') go(index + 1, true);
+  });
+
+  function initMusic(){
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+
+    const ctx = new AudioCtx();
+    const master = ctx.createGain();
+    master.gain.value = 0.0;
+    master.connect(ctx.destination);
+
+    const lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 1800;
+    lp.Q.value = 0.7;
+    lp.connect(master);
+
+    function note(freq, start, dur, vol = 0.14){
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.exponentialRampToValueAtTime(vol, start + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+      osc.connect(g); g.connect(lp);
+      osc.start(start);
+      osc.stop(start + dur + 0.05);
+    }
+
+    const scale = [440.00, 554.37, 659.25, 739.99, 880.00, 739.99, 659.25, 554.37];
+    const stepDur = 0.42;
+    const barLen = stepDur * scale.length;
+
+    function pad(freqs, start, dur){
+      freqs.forEach(f => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, start);
+        g.gain.linearRampToValueAtTime(0.035, start + 0.6);
+        g.gain.linearRampToValueAtTime(0.0001, start + dur);
+        osc.connect(g); g.connect(lp);
+        osc.start(start);
+        osc.stop(start + dur + 0.1);
+      });
+    }
+
+    function scheduleCycle(baseTime){
+      const chords = [
+        [220.00, 277.18, 329.63],
+        [185.00, 220.00, 277.18],
+        [146.83, 185.00, 220.00],
+        [164.81, 207.65, 246.94],
+      ];
+      chords.forEach((ch, i) => pad(ch, baseTime + i * barLen * 2, barLen * 2));
+      for (let r = 0; r < 4; r++){
+        scale.forEach((f, i) => {
+          note(f, baseTime + r * barLen + i * stepDur, stepDur * 1.4, 0.11);
+        });
+      }
+    }
+
+    let nextStart = ctx.currentTime + 0.1;
+    function loop(){
+      if (!music || music.stopped) return;
+      while (nextStart < ctx.currentTime + 8){
+        scheduleCycle(nextStart);
+        nextStart += barLen * 4;
+      }
+    }
+
+    music = {
+      ctx,
+      master,
+      stopped: false,
+      muted: false,
+      resume: () => { if (ctx.state === 'suspended') ctx.resume(); },
+      start: () => {
+        loop();
+        music._loopId = setInterval(loop, 2000);
+        master.gain.setValueAtTime(0.0001, ctx.currentTime);
+        master.gain.linearRampToValueAtTime(0.55, ctx.currentTime + 1.5);
+      },
+      toggleMute: () => {
+        if (master.gain.value > 0.01) {
+          master.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.4);
+          music.muted = true;
+        } else {
+          master.gain.linearRampToValueAtTime(0.55, ctx.currentTime + 0.4);
+          music.muted = false;
+        }
+      }
+    };
+
+    music.start();
+    music.resume();
+  }
+
+  function showCongrats(){
+    gate.style.display = 'none';
+    congrats.classList.add('show');
+    buildSlides();
+    startAutoplay();
+    startHearts();
+    try {
+      initMusic();
+      audioBtn.classList.add('show');
+    } catch(e) {}
+  }
+
+  audioBtn.addEventListener('click', () => {
+    if (!music) return;
+    music.resume();
+    music.toggleMute();
+    audioBtn.textContent = music.muted ? '🔇' : '♪';
+  });
+
+  function tryEnter(){
+    const v = input.value.trim().toLowerCase();
+    if (v === PASSWORD){
+      showCongrats();
+    } else {
+      err.textContent = 'Пароль не подошёл. Попробуй ещё ♥';
+      input.value = '';
+      input.focus();
+      gate.animate(
+        [{transform:'translateX(0)'},{transform:'translateX(-8px)'},
+         {transform:'translateX(8px)'},{transform:'translateX(0)'}],
+        {duration:300}
+      );
+    }
+  }
+
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') tryEnter(); });
+  document.getElementById('go').addEventListener('click', tryEnter);
+
+  function startHearts(){
+    const box = document.getElementById('hearts');
+    const glyphs = ['♥','❤','♡','💕'];
+    for (let i = 0; i < 18; i++){
+      const s = document.createElement('span');
+      s.textContent = glyphs[Math.floor(Math.random()*glyphs.length)];
+      s.style.left = Math.random()*100 + '%';
+      s.style.animationDelay = (Math.random()*8) + 's';
+      s.style.animationDuration = (6 + Math.random()*6) + 's';
+      s.style.fontSize = (1 + Math.random()*1.4) + 'rem';
+      box.appendChild(s);
+    }
+  }
+})();
+</script>
+</body>
+</html>
